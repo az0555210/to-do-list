@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow is a simple online to-do list. Add, edit and complete tasks from any device.">
+  <title>TaskFlow | Online To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to my tasks</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="TaskFlow home">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        TaskFlow
+      </a>
+      <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="mainNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav" class="main-nav" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a href="#app" class="btn btn-primary nav-cta">My tasks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Plan your day. Finish what matters.</h1>
+          <p class="lead">TaskFlow keeps your to-dos in one place, saved online and ready on your phone, tablet or laptop.</p>
+          <div class="hero-actions">
+            <a href="#app" class="btn btn-primary btn-large">Open my tasks</a>
+            <a href="#how" class="btn btn-ghost btn-large">See how it works</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock">
+            <p class="mock-title">Today</p>
+            <ul>
+              <li class="mock-done"><span class="mock-box"></span>Submit assignment</li>
+              <li><span class="mock-box"></span>Revise database notes</li>
+              <li><span class="mock-box"></span>Push project to GitHub</li>
+            </ul>
+            <p class="mock-foot">1 of 3 completed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Everything you need to stay on top of your work</h2>
+        <p class="section-sub">No accounts, no clutter. Just a fast list that does the basics well.</p>
+        <div class="features">
+          <article class="feature">
+            <h3>Add tasks in seconds</h3>
+            <p>Type a task, press Enter, and it is saved straight away.</p>
+          </article>
+          <article class="feature">
+            <h3>See what is done</h3>
+            <p>Finished tasks move to their own Completed list so your active list stays short.</p>
+          </article>
+          <article class="feature">
+            <h3>Edit or delete anytime</h3>
+            <p>Fix a typo or remove a task you no longer need with one click.</p>
+          </article>
+          <article class="feature">
+            <h3>Works on every screen</h3>
+            <p>The layout adjusts to phones, tablets and desktops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="section section-tint">
+      <div class="container app-wrap">
+        <div class="app-head">
+          <h2 class="section-title">My tasks</h2>
+          <p id="summary" class="summary">Loading your tasks…</p>
+        </div>
+
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <label for="taskInput" class="visually-hidden">New task</label>
+          <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="120" required>
+          <button id="addBtn" type="submit" class="btn btn-primary">Add task</button>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+        <div class="lists">
+          <section class="panel" aria-labelledby="todoHeading">
+            <h3 id="todoHeading">To do <span id="todoCount" class="count">0</span></h3>
+            <ul id="todoList" class="task-list"></ul>
+          </section>
+
+          <section class="panel panel-done" aria-labelledby="doneHeading">
+            <h3 id="doneHeading">Completed <span id="doneCount" class="count">0</span></h3>
+            <ul id="doneList" class="task-list"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Add a task</h3>
+            <p>Write what you need to do and press Add task.</p>
+          </li>
+          <li>
+            <h3>Tick it off</h3>
+            <p>Check the box when you finish. The task moves to Completed.</p>
+          </li>
+          <li>
+            <h3>Keep it tidy</h3>
+            <p>Edit the wording or delete tasks you no longer need.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="section section-dark">
+      <div class="container about">
+        <h2 class="section-title">About TaskFlow</h2>
+        <p>TaskFlow is a student project that shows how a front end talks to a REST API. Every action you take here creates, reads, updates or deletes a record in MockAPI, so your list stays saved between visits.</p>
+        <p class="stack">Built with HTML, CSS, JavaScript and MockAPI.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">TaskFlow</p>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#app">My tasks</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+      <p class="copy">&copy; <span id="year">2026</span> TaskFlow. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
