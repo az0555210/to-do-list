@@ -1,7 +1,3 @@
-// 1. Create a project on https://mockapi.io, add a resource named "tasks"
-//    with fields: title (string) and completed (boolean).
-// 2. Paste your project's endpoint below.
-const API_URL = "https://YOUR_PROJECT_ID.mockapi.io/api/v1/tasks";
 
 const form = document.getElementById("taskForm");
 const input = document.getElementById("taskInput");
